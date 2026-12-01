@@ -1,5 +1,5 @@
 ---
-framework_version: 1.4.10
+framework_version: 1.5.0
 ---
 
 # CV Templates and Tailoring Guide

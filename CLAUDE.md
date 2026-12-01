@@ -100,6 +100,7 @@ automatically from your Languages table above - don't duplicate them here. -->
 - `cover_letters/` - LaTeX cover letters (custom cover.cls template)
 - `.claude/skills/` - AI skill definitions for the application workflow
 - `.agents/skills/` - Job portal CLIs copied in from community-portals (none shipped)
+- `AGENTS.md` - universal entry point for every non-Claude coding agent (generated from `tools/generate_agent_shims.py`); see `AGENT-COMPATIBILITY.md`
 
 ## Workflow for New Job Applications
 1. User provides a job posting (URL or text)

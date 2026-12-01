@@ -272,6 +272,22 @@ If you have salary data (from a union, salary survey, Glassdoor, or personal res
 
 This creates `salary_data.json` which the `/apply` workflow uses for salary benchmarking. If you skip this step, salary lookup is simply omitted.
 
+## 5b. Optional: connect your accounts (`/connect`)
+
+If you want the system to discover and describe the projects, deployments, servers and design work you have actually done, connect the accounts where that work lives:
+
+```
+/connect
+```
+
+The command checks which CLIs (`gh`, `vercel`, `hcloud`, `doctl`, `aws`, `docker`) and MCP connectors you have, connects only the ones you choose, and writes normalized evidence to the gitignored `documents/integrations/` folder. Credentials stay in each CLI or connector's own store - never in the repo or the chat. You can also describe VPS or design work no API knows about in `documents/integrations/inventory.json` (created with `python3 tools/evidence_sync.py init`; Windows: `python`).
+
+It then shows draft, source-tagged bullets for review. Only after you approve does it write them into a managed block in the candidate profile, which `/apply` uses to pick relevant evidence per posting. Nothing is submitted automatically. `documents/integrations/README.md` documents every snapshot schema and how to add another provider.
+
+For interview prep, role playbooks live in `templates/interview/playbooks/` (generic, safe to commit) and the personal question log, review queue and mock history live in the gitignored `documents/interview/`. Initialise the latter once with `python3 tools/interview_kb.py init`, then use `/practice <role-type>` for drills or `/interview <company>` for a real application. `/outcome` logs the questions you were actually asked, so the KB compounds over time.
+
+To see and manage the pipeline, run `/status`. It groups every applied job by live / drafted / closed, flags follow-ups due and deadlines, and records each validated status change in a gitignored `status_history.json` beside the application archive. Run `python3 tools/job_status.py init-history` once to backfill logs for applications that predate the command.
+
 ## 6. Test the workflow
 
 Find a job posting you're interested in, then:

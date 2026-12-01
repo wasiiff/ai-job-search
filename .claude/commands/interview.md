@@ -84,6 +84,24 @@ Save the pack in the archive folder derived in Step 1 as `interview_prep_<stage>
 
 ---
 
+## Step 3b: Role Playbook, Interview KB and Technical Drills
+
+This step adds a role-specific layer to the pack above. It does not replace any of sections 1-6.
+
+1. **Pick the playbook.** Choose one or two files from the table in `templates/interview/playbooks/README.md` using the tracker row's role/title and the posting's requirements from Step 1. `common.md` is always included. For an AI/LLM role use `ai-engineer.md`; for web3 use `web3.md`; for mobile use `mobile.md`; for infrastructure roles use `platform-devops.md`. If no role type matches, use `common.md` alone and say why. Read the chosen playbook(s) here, once.
+2. **Read the personal KB.** If `documents/interview/` is empty, initialise it by running `python3 tools/interview_kb.py init` (idempotent; creates only missing files). Then read `documents/interview/kb/question-log.md` and `documents/interview/kb/lessons.md`, and get the due items and tag counts with `python3 tools/interview_kb.py summary` and `python3 tools/interview_kb.py due --topic <topic>` (both read-only). Everything in this folder is personal and gitignored.
+3. **Add section 7 to the prep pack: "Role playbook & technical drills".** Include:
+   - The playbook path(s) and the specific topic clusters most relevant to this posting.
+   - Up to 5 due drill questions from the review queue, with their IDs. If nothing is due, take matching questions from the playbook's **Drills to queue** list and label them as new.
+   - Up to 3 `miss` questions from the KB tagged with the same topics. Quote the question, not a memorised answer: any previous answer is a draft to rewrite in the user's own words.
+   - Which STAR examples from `07-interview-prep.md` to prepare for this role, naming any that are still unfilled stubs.
+4. **Offer to queue new drills.** For a weak topic with no queued item, offer to add one with `python3 tools/interview_kb.py queue-add --topic <topic> --question "<question>" --playbook <playbook>`. Do it only with the user's approval, and show the question text before writing it.
+5. **Wiring to `/practice`.** Tell the user they can rehearse this drill set any time with `/practice <playbook>` (or `/practice` for everything due), which records scores back into the same KB.
+
+Do not copy personal KB answers into a tracked file, and do not let a KB question override the archived posting: the posting and the submitted documents still decide what is relevant.
+
+---
+
 ## Step 4: Offer a Mock Interview
 
 Ask if the user wants to practice. If yes, run the roleplay **in this conversation** following the Roleplay Guidelines in `07-interview-prep.md` exactly: warm-up first, then role-specific technical questions, 1-2 behavioral questions tied to the posting's competencies, and one tough question or curveball. After each answer, give brief feedback - what worked, what to sharpen, and which STAR example from the pack would have served better.

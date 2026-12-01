@@ -112,6 +112,21 @@ ALLOWED_PERMISSIONS = {
     # the script refuses any --out that does not end in .html.
     "Bash(python tools/html_report.py:*)",
     "Bash(python3 tools/html_report.py:*)",
+    # /connect. Reads CLIs' own login stores and gitignored evidence files,
+    # writes only documents/integrations/evidence.json and a managed profile
+    # block; it never accepts a token or writes a credential file.
+    "Bash(python tools/evidence_sync.py:*)",
+    "Bash(python3 tools/evidence_sync.py:*)",
+    # /interview, /practice and /outcome interview KB. Reads/writes only the
+    # gitignored documents/interview/ state and renders markdown views; no
+    # tokens, no network, no submission.
+    "Bash(python tools/interview_kb.py:*)",
+    "Bash(python3 tools/interview_kb.py:*)",
+    # /status and /outcome status history. Parses and rewrites only the
+    # tracker's status/notes cells and appends gitignored history JSON; it
+    # refuses an unsafe CSV rather than risking a column shift. No network.
+    "Bash(python tools/job_status.py:*)",
+    "Bash(python3 tools/job_status.py:*)",
 }
 
 # Rules that must stay in .claude/settings.json permissions.ask. An ask rule
@@ -212,6 +227,9 @@ REQUIRED_IGNORE_RULES = [
     "documents/diplomas/**",
     "documents/references/**",
     "documents/projects/**",
+    # Connected-account evidence from /connect (repos, servers, domains, design
+    # files, manual inventory) - personal data, never commit it.
+    "documents/integrations/**",
     "documents/applications/**",
     "documents/postings/**",
     # Belt-and-braces, not the primary guard: nothing writes here.
@@ -253,6 +271,9 @@ ALLOWED_IGNORE_NEGATIONS = {
     "!cv/main_example.tex",
     "!cover_letters/cover_example.tex",
     "!documents/**/.gitkeep",
+    # /connect documents live inside the ignored evidence folder but are safe
+    # to share: they hold schemas, never account data or credentials.
+    "!documents/integrations/README.md",
 }
 
 # Fork-local extension of the negation allowlist. A fork that adds its own tracked

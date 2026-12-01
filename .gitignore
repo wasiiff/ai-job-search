@@ -78,6 +78,10 @@ documents/linkedin/**
 documents/diplomas/**
 documents/references/**
 documents/projects/**
+# Connected-account evidence collected by /connect (repos, servers, domains,
+# design files, hand-written inventory). Personal data - never commit it.
+documents/integrations/**
+!documents/integrations/README.md
 # Also where /interview saves its prep packs (interview_prep_<stage>.md): these
 # name the employers applied to, quote what was submitted, and set out the
 # candidate's weak points.

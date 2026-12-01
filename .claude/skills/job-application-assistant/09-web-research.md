@@ -1,5 +1,5 @@
 ---
-framework_version: 1.1.9
+framework_version: 1.5.0
 ---
 
 # Web Research and Fetching

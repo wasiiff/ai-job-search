@@ -12,9 +12,12 @@ templates/
 │       ├── TEMPLATE.md      # Manifest: source extension, compile command, fonts, page limit, style rules, pitfalls
 │       ├── *.cls / *.sty    # Custom class/style files, or Typst packages (if the template needs them)
 │       └── fonts/           # Bundled font files (if not using system fonts)
-└── cover_letters/
-    └── <template-name>/
-        └── (same layout)
+├── cover_letters/
+│   └── <template-name>/
+│       └── (same layout)
+└── interview/                   # tracked, generic interview assets (no personal data)
+    ├── playbooks/               # role-type question banks used by /interview and /practice
+    └── scaffolds/               # starting files for the gitignored documents/interview/ KB
 ```
 
 ## How it works
@@ -24,3 +27,5 @@ templates/
 - `/add-template --list` shows registered templates; `/add-template --use <name>` switches; `/add-template --use default` reverts to the stock templates.
 
 Templates are stored with `[PLACEHOLDER]` tokens instead of personal data, so they are safe to commit and share.
+
+The `interview/` subtree is different: it is not registered by `/add-template`. It holds role-type playbooks (`common`, `ai-engineer`, `fullstack`, `frontend`, `backend`, `mobile`, `web3`, `platform-devops`) and the scaffolds copied into `documents/interview/` by `python3 tools/interview_kb.py init`. Personal answers and mock scores never come here - they stay in the gitignored KB.
