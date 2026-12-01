@@ -3,17 +3,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ai-job-search-dev/ai-job-search/actions/workflows/ci.yml"><img src="https://github.com/ai-job-search-dev/ai-job-search/actions/workflows/ci.yml/badge.svg" alt="CI" height="20"></a>
+  <a href="https://github.com/wasiiff/ai-job-search/actions/workflows/ci.yml"><img src="https://github.com/wasiiff/ai-job-search/actions/workflows/ci.yml/badge.svg" alt="CI" height="20"></a>
   &nbsp;
   <a href="https://claude.com/claude-code"><img src="https://img.shields.io/badge/built_on-Claude_Code-2A9D8F?style=flat" alt="Built on Claude Code" height="20"></a>
   &nbsp;
   <a href="AGENT-COMPATIBILITY.md"><img src="https://img.shields.io/badge/works_with-any_agent-2A9D8F?style=flat" alt="Works with any coding agent" height="20"></a>
   &nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2A9D8F?style=flat" alt="MIT license" height="20"></a>
-</p>
-
-<p align="center">
-  <a href="https://trendshift.io/repositories/43622?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-43622" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/43622/daily" alt="MadsLorentzen%2Fai-job-search | Trendshift" width="250" height="55"/></a>
 </p>
 
 <p align="center">
@@ -37,28 +33,35 @@
 > [!NOTE]
 > This is an independent open-source project and is not affiliated with, endorsed by, sponsored by, or maintained by Anthropic (or any other AI vendor). Claude Code and Anthropic are referenced to describe the toolchain this workflow was built on; the workflow itself runs in any coding agent.
 >
-> This project has **no affiliated cryptocurrency, token, or paid sponsorship program**. Anything claiming otherwise is unauthorized and should be treated as a scam. The only ways to support the project are the Ko-fi link below and contributing on GitHub.
+> This project has **no affiliated cryptocurrency, token, or paid sponsorship program**. Anything claiming otherwise is unauthorized and should be treated as a scam. The only ways to support the original project are the Ko-fi link below and contributing on GitHub.
 
-## Does it actually work?
+## About this copy (wasiiff's edition)
 
-I'm a geophysicist by training. When my position was cut in late 2025, I built this framework to run my own job search - the same `/scrape`, `/apply`, and `/interview` workflow in this repo, used weekly, on my own career. I was upfront about it with every employer I spoke to, and instead of counting against me, it usually sparked a genuine technical conversation.
+This repository is an independently published copy of the **[MIT-licensed AI Job Search framework](https://github.com/ai-job-search-dev/ai-job-search)** created by **Mads Lorentzen**. The framework, README artwork and methodology are his work; the original copyright and license notice are preserved in [`LICENSE`](LICENSE). GitHub shows this repo as an independent repository (not a "fork" badge), but credit still belongs where it is due.
+
+On top of the upstream framework, this edition adds:
+
+- **Runs in any coding agent** — a universal [`AGENTS.md`](AGENTS.md) entry point, generated shims for Claude Code, Codex, Antigravity, Gemini CLI, Qwen Code, Copilot, Cursor, Windsurf, Aider, Cline, Roo Code, Kiro, Amazon Q, Trae, Continue and OpenCode, plus the [generator](tools/generate_agent_shims.py), the support matrix ([`AGENT-COMPATIBILITY.md`](AGENT-COMPATIBILITY.md)) and a CI drift check.
+- **Four extra commands** — `/practice` (role playbooks + spaced-repetition interview drills), `/status` (pipeline view with a validated, append-only status history), `/sync-projects` (refreshes the project catalog from GitHub/Vercel) and `/connect` (turns evidence from GitHub, Vercel, cloud, Cloudflare, Docker and Figma into source-tagged CV bullets).
+- **Supporting tools and tests** — `evidence_sync.py`, `interview_kb.py`, `job_status.py` and `sync_projects.py`, with unit tests in `tests/` and CI wired to run them.
+- **Interview playbooks** for eight role types under `templates/interview/playbooks/`, plus an offline [commands & features overview](commands-overview.html).
+- **Documentation** for the integration schemas (`documents/integrations/README.md`) and the agent shims, with the profile left as placeholders and all personal data gitignored — safe to publish and share.
+
+See [`SETUP.md`](SETUP.md) for setup and [Staying up to date](#staying-up-to-date) for pulling in upstream improvements.
+
+## Does it actually work? (the original author's story)
+
+> The original author, Mads Lorentzen, built this framework for his own job search after his geophysics position was cut in late 2025 — the same `/scrape`, `/apply` and `/interview` workflow, used weekly on his own career. He was upfront about it with employers, and it usually sparked a technical conversation rather than counting against him. Sixty-nine tailored applications, twenty first interviews and one signed contract later, he started as an AI engineer in June 2026. *His longer write-up, including the full application funnel, is on [LinkedIn](https://www.linkedin.com/in/mads-lorentzen/).*
 
 <p align="center">
   <img src="assets/readme/letters.svg" alt="69 envelopes for 69 tailored applications. 20 of them light up as first interviews, and one is sealed as the signed contract." width="100%">
 </p>
 
-Sixty-nine tailored applications, twenty first interviews, and one signed contract later, I started as an AI engineer in June 2026. People kept asking whether this actually works. It got me hired. Now it's yours.
-
-*The longer version, including the full application funnel, is on [LinkedIn](https://www.linkedin.com/in/mads-lorentzen/).*
-
-<p align="center">
-  <i>Did this save you a Sunday of cover-letter writing? Consider a coffee.<br>
-  Did it land you the job? Maybe two.</i> ☕
-</p>
+Those results are Mads's, not a promise of this copy — but the workflow is here to adapt to your own search. Want to support the original project?
 
 <p align="center">
   <a href="https://ko-fi.com/madslorentzen">
-    <img src="https://storage.ko-fi.com/cdn/kofi3.png?v=6" alt="Buy me a coffee at ko-fi.com" height="40">
+    <img src="https://storage.ko-fi.com/cdn/kofi3.png?v=6" alt="Buy the original author, Mads Lorentzen, a coffee at ko-fi.com" height="40">
   </a>
 </p>
 
@@ -207,7 +210,6 @@ This runs the full workflow: evaluate fit, draft CV + cover letter, review with 
 | `/upskill` | Maps your skill gaps and builds a learning plan |
 | `/add-template` | Registers your own CV or cover letter template |
 | `/add-portal` | Generates a search skill for a job board in your market |
-| `/status` | Views and manages every applied job, with a per-application history |
 | `/sync-projects` | Refreshes the CV project catalog from GitHub and Vercel |
 | `/reset` | Wipes profile data or documents - see [Starting over](#starting-over) |
 
@@ -487,6 +489,11 @@ ai-job-search/
 
 Thinking about a PR? Read [CONTRIBUTING.md](CONTRIBUTING.md) first - it explains what gets merged, what lives in forks, and why.
 
+Two practical notes for this copy:
+
+- **Contributing to upstream:** universal fixes and docs are welcome there. Open a PR against [`ai-job-search-dev/ai-job-search`](https://github.com/ai-job-search-dev/ai-job-search) from a branch in this repo (GitHub calls this a cross-repository PR because this repo is not registered as a fork — check the *base repository* dropdown before publishing).
+- **The agent-shim layer stays here:** upstream explicitly declines alternative-harness ports and duplicate workflow sources, so the multi-agent shims, playbooks and tracking tools in this edition belong in this repository, not in an upstream PR. If you adapt this for your own market or language, list your adaptation in upstream's [Community forks & adaptations](https://github.com/ai-job-search-dev/ai-job-search/discussions/78) thread.
+
 ## Acknowledgements
 
 - [Mikkel Krogholm](https://github.com/mikkelkrogsholm) ([skills repo](https://github.com/mikkelkrogsholm/skills)) for the job search CLI skills
@@ -494,7 +501,7 @@ Thinking about a PR? Read [CONTRIBUTING.md](CONTRIBUTING.md) first - it explains
 
 ## License
 
-MIT
+MIT. The original framework is © 2026 Mads Lorentzen; the additions in this edition are © 2026 wasiiff. Both are covered by the same [MIT license](LICENSE) — keep the copyright and permission notice if you copy, modify or share any substantial part of it.
 
 <p align="center">
   <img src="assets/mascot/pip_flight_loop.gif" alt="Pip, the courier bird" width="120"><br>
